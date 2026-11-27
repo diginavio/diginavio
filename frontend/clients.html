@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Clients Management | DIGINAVIO</title>
+
+    <link rel="stylesheet" href="clients.css">
+</head>
+
+<body>
+
+    <div class="clients-container">
+
+        <!-- HEADER -->
+        <header class="clients-header">
+            <div>
+                <h1>Clients Management</h1>
+                <p>Manage your business clients</p>
+            </div>
+
+            <button id="addClientBtn" type="button">
+                + Add New Client
+            </button>
+        </header>
+
+        <!-- STATISTICS -->
+        <section class="clients-stats">
+            <div class="stat-card">
+                <h3>Total Clients</h3>
+                <p id="totalClients">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Active Clients</h3>
+                <p id="activeClients">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Inactive Clients</h3>
+                <p id="inactiveClients">0</p>
+            </div>
+        </section>
+
+        <!-- SEARCH -->
+        <section class="clients-search">
+            <input
+                type="search"
+                id="searchClients"
+                placeholder="Search by name, email, phone or Client ID..."
+            >
+        </section>
+
+        <!-- CLIENT TABLE -->
+        <section class="clients-table-section">
+
+            <h2>All Clients</h2>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Client ID</th>
+                            <th>Client Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="clientsTableBody">
+                        <tr>
+                            <td colspan="6">
+                                Loading clients...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- ADD / EDIT CLIENT MODAL -->
+    <div id="clientModal" class="modal" hidden>
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Client</h2>
+
+                <button
+                    type="button"
+                    id="closeModalBtn"
+                    aria-label="Close"
+                >
+                    &times;
+                </button>
+            </div>
+
+            <form id="clientForm">
+
+                <input type="hidden" id="clientMongoId">
+
+                <label for="clientName">Client Name</label>
+                <input
+                    type="text"
+                    id="clientName"
+                    required
+                    placeholder="Enter client name"
+                >
+
+                <label for="clientEmail">Email</label>
+                <input
+                    type="email"
+                    id="clientEmail"
+                    placeholder="Enter email address"
+                >
+
+                <label for="clientPhone">Phone</label>
+                <input
+                    type="tel"
+                    id="clientPhone"
+                    placeholder="Enter phone number"
+                >
+
+                <label for="clientAddress">Address</label>
+                <textarea
+                    id="clientAddress"
+                    placeholder="Enter client address"
+                ></textarea>
+
+                <label for="clientStatus">Status</label>
+                <select id="clientStatus">
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+
+                <div class="modal-actions">
+                    <button type="submit" id="saveClientBtn">
+                        Save Client
+                    </button>
+
+                    <button type="button" id="cancelModalBtn">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- CLIENT DETAILS MODAL -->
+<div id="clientDetailsModal" class="modal" hidden>
+    <div class="modal-content details-modal-content">
+
+        <div class="modal-header">
+            <h2>Client Details</h2>
+
+            <button
+                type="button"
+                id="closeDetailsModalBtn"
+                aria-label="Close">
+                &times;
+            </button>
+        </div>
+
+        <div class="client-details-grid">
+
+            <div class="detail-item">
+                <span>Client ID</span>
+                <strong id="detailClientId">-</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Client Name</span>
+                <strong id="detailClientName">-</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Email Address</span>
+                <strong id="detailClientEmail">-</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Phone Number</span>
+                <strong id="detailClientPhone">-</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Address</span>
+                <strong id="detailClientAddress">-</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Account Status</span>
+                <strong id="detailClientStatus">-</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Created Date</span>
+                <strong id="detailClientCreated">-</strong>
+            </div>
+
+        </div>
+
+        <div class="agreement-history-section">
+    <h3>Agreement History</h3>
+
+    <div id="clientAgreementHistory">
+        <p class="history-loading">Loading agreements...</p>
+    </div>
+</div>
+
+        <div class="modal-actions">
+            <button type="button" id="closeDetailsBtn">
+                Close
+            </button>
+        </div>
+
+    </div>
+</div>
+
+    <!-- JAVASCRIPT -->
+    <script src="clients.js" defer></script>
+
+</body>
+</html>

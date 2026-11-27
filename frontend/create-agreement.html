@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DIGINAVIO | Create Agreement</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="create-agreement.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+            <h1>DIGINAVIO</h1>
+            <p>Agreement Management System</p>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-content">
+
+            <div class="page-heading">
+                <h2>Create New Agreement</h2>
+                <p>Select an existing client and enter agreement details.</p>
+            </div>
+
+            <section class="form-card">
+
+                <form id="agreementForm">
+
+                    <!-- CLIENT SELECTION -->
+                    <div class="form-group">
+                        <label for="selectedClient">
+                            Select Existing Client
+                        </label>
+
+                        <select id="selectedClient" required>
+                            <option value="">Loading clients...</option>
+                        </select>
+
+                        <small>
+                            Select a client from your registered clients.
+                        </small>
+                    </div>
+
+                    <!-- HIDDEN CLIENT DATABASE ID -->
+                    <input
+                        type="hidden"
+                        id="clientMongoId"
+                    >
+
+                    <!-- CLIENT NAME -->
+                    <div class="form-group">
+                        <label for="clientName">Client Name</label>
+
+                        <input
+                            type="text"
+                            id="clientName"
+                            readonly
+                            required
+                            placeholder="Automatically filled"
+                        >
+                    </div>
+
+                    <!-- CLIENT EMAIL -->
+                    <div class="form-group">
+                        <label for="clientEmail">Client Email</label>
+
+                        <input
+                            type="email"
+                            id="clientEmail"
+                            readonly
+                            required
+                            placeholder="Automatically filled"
+                        >
+                    </div>
+
+                    <!-- CLIENT PHONE -->
+                    <div class="form-group">
+                        <label for="clientPhone">Client Phone</label>
+
+                        <input
+                            type="tel"
+                            id="clientPhone"
+                            readonly
+                            required
+                            placeholder="Automatically filled"
+                        >
+                    </div>
+
+                    <!-- AGREEMENT TYPE -->
+                    <div class="form-group">
+                        <label for="agreementType">
+                            Agreement Type
+                        </label>
+
+                        <select id="agreementType" required>
+
+                            <option value="">
+                                Select Agreement Type
+                            </option>
+
+                            <option value="Service Agreement">
+                                Service Agreement
+                            </option>
+
+                            <option value="Business Agreement">
+                                Business Agreement
+                            </option>
+
+                            <option value="Employment Agreement">
+                                Employment Agreement
+                            </option>
+
+                            <option value="Partnership Agreement">
+                                Partnership Agreement
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <!-- AGREEMENT DESCRIPTION -->
+                    <div class="form-group">
+                        <label for="description">
+                            Agreement Description
+                        </label>
+
+                        <textarea
+                            id="description"
+                            rows="6"
+                            required
+                            placeholder="Enter agreement description"
+                        ></textarea>
+                    </div>
+
+                    <!-- SUBMIT BUTTON -->
+                    <button type="submit" id="createBtn">
+                        Create Agreement
+                    </button>
+
+                    <!-- RESPONSE MESSAGE -->
+                    <p id="message" role="status"></p>
+
+                </form>
+
+                <!-- NAVIGATION -->
+                <div class="page-links">
+
+                    <a href="agreements.html">
+                        View All Agreements
+                    </a>
+
+                    <a href="index.html">
+                        Back to Dashboard
+                    </a>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="create-agreement.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGINAVIO | Client Agreement</title>
+    <link rel="stylesheet" href="client.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="brand">
+        <div class="brand-icon">D</div>
+        <div>
+            <h2>DIGINAVIO</h2>
+            <span>AGREEMENT PORTAL</span>
+        </div>
+    </div>
+    <div class="secure">
+        <i class="fa-solid fa-shield-halved"></i>
+        Secure Portal
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <span class="eyebrow">CLIENT AGREEMENT</span>
+        <h1>Your Agreement Portal</h1>
+        <p>Review your agreement, download the document and submit your signed copy securely.</p>
+    </section>
+
+    <section class="status-card">
+        <div class="status-icon">
+            <i class="fa-solid fa-file-circle-check"></i>
+        </div>
+        <div class="status-info">
+            <span>AGREEMENT STATUS</span>
+            <h3>Awaiting Your Signature</h3>
+            <p>Please review and sign the agreement.</p>
+        </div>
+        <span class="status-badge">Pending</span>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <span class="section-label">01 — AGREEMENT INFORMATION</span>
+                <h2>Agreement Details</h2>
+            </div>
+            <i class="fa-solid fa-file-contract heading-icon"></i>
+        </div>
+
+        <div class="details-grid">
+            <div class="detail">
+                <span>Agreement ID</span>
+                <strong>DIG-2026-001</strong>
+            </div>
+            <div class="detail">
+                <span>Client Name</span>
+                <strong>Client Name</strong>
+            </div>
+            <div class="detail">
+                <span>Agreement Type</span>
+                <strong>Website Development</strong>
+            </div>
+            <div class="detail">
+                <span>Issue Date</span>
+                <strong>26 November 2026</strong>
+            </div>
+        </div>
+
+        <div class="notice">
+            <i class="fa-solid fa-circle-info"></i>
+            <p>Please carefully review all agreement terms before signing the document.</p>
+        </div>
+
+        <a href="#" class="download-btn">
+            <i class="fa-solid fa-download"></i>
+            Download Agreement PDF
+        </a>
+    </section>
+
+    <section class="panel upload-panel">
+        <div class="panel-heading">
+            <div>
+                <span class="section-label">02 — DOCUMENT SUBMISSION</span>
+                <h2>Upload Signed Agreement</h2>
+            </div>
+            <i class="fa-solid fa-cloud-arrow-up heading-icon"></i>
+        </div>
+
+        <p class="upload-description">
+            Print the downloaded agreement, sign the required places,
+            scan it or take a clear photo and save it as a PDF.
+        </p>
+
+        <label for="signedFile" class="upload-box">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <strong>Choose your signed PDF</strong>
+            <span>Click to browse your files</span>
+            <small>PDF only · Maximum 10 MB</small>
+            <input type="file" id="signedFile" accept=".pdf,application/pdf">
+        </label>
+
+        <div id="fileName" class="file-name"></div>
+
+        <button class="submit-btn" type="button" id="submitBtn">
+            Submit Signed Agreement
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <p class="security-note">
+            <i class="fa-solid fa-lock"></i>
+            Your document will be submitted through a secure connection.
+        </p>
+    </section>
+
+    <footer>
+        <div class="brand footer-brand">
+            <div class="brand-icon">D</div>
+            <div>
+                <h2>DIGINAVIO</h2>
+                <span>Digital Solutions</span>
+            </div>
+        </div>
+        <p>© 2026 DIGINAVIO. All rights reserved.</p>
+        <span>Secure Agreement Management</span>
+    </footer>
+
+</main>
+
+<script>
+    const fileInput = document.getElementById("signedFile");
+    const fileName = document.getElementById("fileName");
+    const submitBtn = document.getElementById("submitBtn");
+
+    fileInput.addEventListener("change", () => {
+        const file = fileInput.files[0];
+
+        if (!file) {
+            fileName.textContent = "";
+            return;
+        }
+
+        if (file.type !== "application/pdf") {
+            alert("Please select a PDF file.");
+            fileInput.value = "";
+            fileName.textContent = "";
+            return;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+            alert("File size must be less than 10 MB.");
+            fileInput.value = "";
+            fileName.textContent = "";
+            return;
+        }
+
+        fileName.textContent = "Selected: " + file.name;
+    });
+
+    submitBtn.addEventListener("click", () => {
+        if (!fileInput.files.length) {
+            alert("Please select your signed PDF first.");
+            return;
+        }
+
+        alert("Frontend demo only. Backend upload will be connected later.");
+    });
+</script>
+
+</body>
+</html>

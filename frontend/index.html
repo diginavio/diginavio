@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DIGINAVIO | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">D</div>
+                <div>
+                    <h2>DIGINAVIO</h2>
+                    <span>AGREEMENT MANAGEMENT</span>
+                </div>
+            </div>
+
+            <a href="clients.html">Clients Management</a>
+            <!-- MAIN MENU -->
+            <div class="sidebar-section">
+
+                <p class="sidebar-label">MAIN MENU</p>
+
+                <a href="index.html" class="nav-link active">
+                    <i class="fa-solid fa-grid-2"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="create-agreement.html" class="nav-link">
+                    <i class="fa-solid fa-file-circle-plus"></i>
+                    <span>Create Agreement</span>
+                </a>
+
+                <a href="agreements.html" class="nav-link">
+                    <i class="fa-solid fa-file-contract"></i>
+                    <span>All Agreements</span>
+                </a>
+
+                <a href="clients.html" class="nav-link">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Clients</span>
+                </a>
+
+                <a href="signed-documents.html" class="nav-link">
+                    <i class="fa-solid fa-file-signature"></i>
+                    <span>Signed Documents</span>
+                </a>
+
+            </div>
+
+            <!-- MANAGEMENT -->
+            <div class="sidebar-section">
+
+                <p class="sidebar-label">MANAGEMENT</p>
+
+                <a href="reports.html" class="nav-link">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Reports</span>
+                </a>
+
+                <a href="settings.html" class="nav-link">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+            </div>
+
+            <!-- ADMIN PROFILE -->
+            <div class="sidebar-bottom">
+
+                <div class="admin-profile">
+
+                    <div class="avatar">A</div>
+
+                    <div class="admin-info">
+                        <h4>Administrator</h4>
+                        <span>Super Admin</span>
+                    </div>
+
+                    <i class="fa-solid fa-ellipsis"></i>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div class="page-heading">
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's what's happening today.</p>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button class="icon-button" aria-label="Notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="topbar-profile">
+
+                        <div class="avatar">A</div>
+
+                        <div>
+                            <h4>Admin</h4>
+                            <span>Administrator</span>
+                        </div>
+
+                    </div>
+
+                    <button id="logoutBtn" type="button">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Logout
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD BODY -->
+            <section class="dashboard-body">
+
+                <!-- WELCOME -->
+                <div class="welcome-section">
+
+                    <div>
+                        <h2>Overview</h2>
+                        <p>Monitor your agreements and client activities.</p>
+                    </div>
+
+                    <a href="create-agreement.html" class="primary-button">
+                        <i class="fa-solid fa-plus"></i>
+                        Create Agreement
+                    </a>
+
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <div class="stat-icon blue">
+                                <i class="fa-solid fa-file-contract"></i>
+                            </div>
+                            <span class="stat-status">Total</span>
+                        </div>
+
+                        <h3>248</h3>
+                        <p>Total Agreements</p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <div class="stat-icon orange">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <span class="stat-status">Pending</span>
+                        </div>
+
+                        <h3>36</h3>
+                        <p>Awaiting Signature</p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <div class="stat-icon green">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <span class="stat-status">Completed</span>
+                        </div>
+
+                        <h3>182</h3>
+                        <p>Signed Agreements</p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <div class="stat-icon purple">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <span class="stat-status">Clients</span>
+                        </div>
+
+                        <h3>94</h3>
+                        <p>Total Clients</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONTENT GRID -->
+                <div class="content-grid">
+
+                    <!-- RECENT AGREEMENTS -->
+                    <div class="panel agreements-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h3>Recent Agreements</h3>
+                                <p>Latest agreement activities</p>
+                            </div>
+
+                            <a href="agreements.html">
+                                View All
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+
+                        <div class="table-wrapper">
+
+                            <table>
+
+                                <thead>
+                                    <tr>
+                                        <th>AGREEMENT</th>
+                                        <th>CLIENT</th>
+                                        <th>DATE</th>
+                                        <th>STATUS</th>
+                                        <th>ACTION</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+                                        <td>
+                                            <strong>AGR-2026-001</strong>
+                                            <span class="table-subtitle">Service Agreement</span>
+                                        </td>
+
+                                        <td>John Mathew</td>
+                                        <td>Nov 25, 2026</td>
+
+                                        <td>
+                                            <span class="status pending">Pending</span>
+                                        </td>
+
+                                        <td>
+                                            <button class="action-button" aria-label="More actions">
+                                                <i class="fa-solid fa-ellipsis"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+
+
+                                    <tr>
+                                        <td>
+                                            <strong>AGR-2026-002</strong>
+                                            <span class="table-subtitle">Business Agreement</span>
+                                        </td>
+
+                                        <td>Sarah Thomas</td>
+                                        <td>Nov 24, 2026</td>
+
+                                        <td>
+                                            <span class="status signed">Signed</span>
+                                        </td>
+
+                                        <td>
+                                            <button class="action-button" aria-label="More actions">
+                                                <i class="fa-solid fa-ellipsis"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+
+
+                                    <tr>
+                                        <td>
+                                            <strong>AGR-2026-003</strong>
+                                            <span class="table-subtitle">Partnership Agreement</span>
+                                        </td>
+
+                                        <td>David Joseph</td>
+                                        <td>Nov 23, 2026</td>
+
+                                        <td>
+                                            <span class="status review">Under Review</span>
+                                        </td>
+
+                                        <td>
+                                            <button class="action-button" aria-label="More actions">
+                                                <i class="fa-solid fa-ellipsis"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+
+
+                                    <tr>
+                                        <td>
+                                            <strong>AGR-2026-004</strong>
+                                            <span class="table-subtitle">Service Agreement</span>
+                                        </td>
+
+                                        <td>Michael Paul</td>
+                                        <td>Nov 22, 2026</td>
+
+                                        <td>
+                                            <span class="status signed">Signed</span>
+                                        </td>
+
+                                        <td>
+                                            <button class="action-button" aria-label="More actions">
+                                                <i class="fa-solid fa-ellipsis"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUICK ACTIONS -->
+                    <div class="panel quick-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h3>Quick Actions</h3>
+                                <p>Common tasks</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="quick-actions">
+
+                            <a href="create-agreement.html" class="quick-action">
+
+                                <div class="quick-icon blue">
+                                    <i class="fa-solid fa-file-circle-plus"></i>
+                                </div>
+
+                                <div>
+                                    <h4>New Agreement</h4>
+                                    <p>Create a client agreement</p>
+                                </div>
+
+                                <i class="fa-solid fa-chevron-right arrow"></i>
+
+                            </a>
+
+
+                            <a href="signed-documents.html" class="quick-action">
+
+                                <div class="quick-icon green">
+                                    <i class="fa-solid fa-file-arrow-up"></i>
+                                </div>
+
+                                <div>
+                                    <h4>Signed Documents</h4>
+                                    <p>Review uploaded documents</p>
+                                </div>
+
+                                <i class="fa-solid fa-chevron-right arrow"></i>
+
+                            </a>
+
+
+                            <a href="clients.html" class="quick-action">
+
+                                <div class="quick-icon purple">
+                                    <i class="fa-solid fa-user-plus"></i>
+                                </div>
+
+                                <div>
+                                    <h4>Add Client</h4>
+                                    <p>Manage client information</p>
+                                </div>
+
+                                <i class="fa-solid fa-chevron-right arrow"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FOOTER -->
+                <footer class="footer">
+
+                    <p>© 2026 DIGINAVIO. All rights reserved.</p>
+
+                    <span>Agreement Management System</span>
+
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- AUTHENTICATION & LOGOUT -->
+    <script>
+
+        // Check Admin Login
+        const adminToken = sessionStorage.getItem(
+            "diginavio_admin_token"
+        );
+
+        if (!adminToken) {
+            window.location.replace("/login.html");
+        }
+
+
+        // Logout
+        const logoutBtn = document.getElementById("logoutBtn");
+
+        if (logoutBtn) {
+
+            logoutBtn.addEventListener("click", () => {
+
+                sessionStorage.removeItem("diginavio_admin_token");
+
+                sessionStorage.removeItem("diginavio_admin");
+
+                window.location.replace("/login.html");
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DIGINAVIO | Client Agreement</title>
+
+    <link rel="stylesheet" href="client-agreement.css">
+</head>
+
+<body>
+
+    <div class="client-page">
+
+        <header class="client-header">
+            <h1>DIGINAVIO</h1>
+            <p>Secure Client Agreement Portal</p>
+        </header>
+
+        <main class="client-container">
+
+            <section class="welcome-section">
+                <h2>Agreement Details</h2>
+                <p>Review your agreement and download the original document.</p>
+            </section>
+
+            <section class="agreement-card">
+
+                <div id="loadingMessage">
+                    Loading your agreement...
+                </div>
+
+                <div id="agreementDetails" hidden>
+
+                    <div class="detail-row">
+                        <span>Agreement ID</span>
+                        <strong id="agreementId">-</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Client Name</span>
+                        <strong id="clientName">-</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Agreement Type</span>
+                        <strong id="agreementType">-</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Issue Date</span>
+                        <strong id="issueDate">-</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Status</span>
+                        <strong id="status">-</strong>
+                    </div>
+
+                    <div class="description-section">
+                        <h3>Agreement Description</h3>
+                        <p id="description">-</p>
+                    </div>
+
+                    <button id="downloadBtn" type="button">
+                        Download Original Agreement
+                    </button>
+
+                    <div class="upload-section">
+
+                        <h3>Upload Signed Agreement</h3>
+
+                        <p>
+                            Download the agreement, sign it, scan it
+                            and upload the signed document as a PDF.
+                        </p>
+
+                        <label for="signedPdf">
+                            Select Signed PDF
+                        </label>
+
+                        <input
+                            type="file"
+                            id="signedPdf"
+                            accept="application/pdf,.pdf"
+                        >
+
+                        <button id="uploadBtn" type="button">
+                            Upload Signed Agreement
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <p id="message" role="status"></p>
+
+            </section>
+
+        </main>
+
+        <footer class="client-footer">
+            <p>© DIGINAVIO | Secure Agreement Management</p>
+        </footer>
+
+    </div>
+
+    <script src="client-agreement.js" defer></script>
+
+</body>
+</html>
